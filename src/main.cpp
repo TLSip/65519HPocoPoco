@@ -2,9 +2,7 @@
 
 using namespace pros;
 
-// =========================================================================
-// 1. CẤU HÌNH PHẦN CỨNG (Theo đúng cổng bên LemLib)
-// =========================================================================
+
 
 // Khung gầm EZ-Template (4 motor xanh: Trái -18, -17 | Phải 20, 19 | IMU 14)
 ez::Drive chassis(
@@ -19,10 +17,7 @@ ez::Drive chassis(
 ez::tracking_wheel horiz_tracker(11, 2.0, 3.75);
 ez::tracking_wheel vert_tracker(12, 2.0, 1.5);
 
-// Cơ cấu & cảm biến
-// =========================================================================
-// 2. KHỞI TẠO (INITIALIZE)
-// =========================================================================
+
 
 void initialize() {
   ez::ez_template_print();
@@ -72,9 +67,7 @@ void initialize() {
 void disabled() {}
 void competition_initialize() {}
 
-// =========================================================================
-// 3. CHẠY TỰ ĐỘNG (AUTONOMOUS)
-// =========================================================================
+
 
 void autonomous() {
   chassis.pid_targets_reset();
@@ -86,9 +79,7 @@ void autonomous() {
   ez::as::auton_selector.selected_auton_call();
 }
 
-// =========================================================================
-// 4. HIỂN THỊ MÀN HÌNH (EZ SCREEN TASK)
-// =========================================================================
+
 
 void ez_screen_task() {
   while (true) {
@@ -112,9 +103,7 @@ void ez_screen_task() {
 }
 pros::Task ezScreenTask(ez_screen_task);
 
-// =========================================================================
-// 5. PHÍM TẮT TEST (B + DOWN chạy Auton, X mở PID Tuner)
-// =========================================================================
+
 
 void ez_template_extras() {
   if (!pros::competition::is_connected()) {
@@ -131,9 +120,7 @@ void ez_template_extras() {
   }
 }
 
-// =========================================================================
-// 6. ĐIỀU KHIỂN BẰNG TAY (OPCONTROL)
-// =========================================================================
+
 
 void opcontrol() {
   chassis.drive_brake_set(MOTOR_BRAKE_COAST);
